@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Shield – Cyber Safety Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <div class="page-wrapper">
+        <main class="chat-card" aria-label="Cyber Shield Chatbot">
+            <header class="chat-header">
+                <div class="brand">
+                    <div class="shield-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="M9 12l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Cyber Shield</h1>
+                        <p class="subtitle">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            Cyber Safety Assistant
+                        </p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    id="clear-chat-btn"
+                    class="clear-btn"
+                    title="Clear conversation"
+                >
+                    Clear Chat
+                </button>
+            </header>
+
+            <section
+                id="chat-messages"
+                class="chat-messages"
+                aria-live="polite"
+                aria-label="Chat conversation"
+            >
+                <div class="message bot-message">
+                    <div class="avatar bot-avatar" aria-hidden="true">CS</div>
+                    <div class="message-content">
+                        <div class="message-meta">Cyber Shield</div>
+                        <div class="message-bubble" id="initial-welcome">{{ welcome_message }}</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="suggestions-bar" aria-label="Suggested questions">
+                <span class="suggestions-label">Quick Topics:</span>
+                <div class="suggestions-list" id="suggestions-list">
+                    <button type="button" class="suggestion-btn" data-question="What is phishing?">Phishing Attacks</button>
+                    <button type="button" class="suggestion-btn" data-question="How to create a strong password?">Password Safety</button>
+                    <button type="button" class="suggestion-btn" data-question="How to avoid UPI fraud?">UPI &amp; Payment Fraud</button>
+                    <button type="button" class="suggestion-btn" data-question="How to report cybercrime?">Report Cybercrime</button>
+                    <button type="button" class="suggestion-btn" data-question="How to spot online scams?">Online Scams</button>
+                    <button type="button" class="suggestion-btn" data-question="Social media security tips">Social Media Security</button>
+                    <button type="button" class="suggestion-btn" data-question="How to prevent hacking?">Hacking Awareness</button>
+                    <button type="button" class="suggestion-btn" data-question="How to protect online privacy?">Online Privacy</button>
+                </div>
+            </section>
+
+            <form id="chat-form" class="chat-input-area" autocomplete="off">
+                <label for="user-input" class="sr-only">Ask a cyber safety question</label>
+                <input
+                    type="text"
+                    id="user-input"
+                    class="chat-input"
+                    placeholder="Ask about phishing, passwords, UPI fraud, scams..."
+                    maxlength="500"
+                    required
+                />
+                <button type="submit" id="send-btn" class="send-btn">
+                    <span>Send</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13" />
+                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                </button>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        window.CYBER_SHIELD_WELCOME = {{ welcome_message | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
